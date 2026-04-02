@@ -174,6 +174,7 @@ namespace TagWatcher.Classes
                               "  - `!EditTag WatcherName NewTagString`\n" +
                               "- !EditPos\n" +
                               "  - `!EditPos WatcherName PostID`\n";
+
                 await message.Channel.SendMessageAsync(help);
             }
             else if (message.Content.ToLower().StartsWith("!addtag")) // !AddTag WatcherName TagString
@@ -244,7 +245,15 @@ namespace TagWatcher.Classes
                 {
                     tagList += $"- {watcher.WatcherName}: `{watcher.TagStr}` (Channel: https://discord.com/channels/{watcher.ServerId}/{watcher.ChannelId}, Last Post ID: [{watcher.LastPostId}](https://e621.net/posts/{watcher.LastPostId}))\n";
                 }
-                await message.Channel.SendMessageAsync(tagList, flags: MessageFlags.SuppressEmbeds);
+
+                while (true)
+                {
+                    string chunk = tagList.Length > 1900 ? tagList.Substring(0, 1900) : tagList;
+                    await message.Channel.SendMessageAsync(chunk, flags: MessageFlags.SuppressEmbeds);
+                    if (tagList.Length <= 1900) break;
+                    tagList = tagList.Substring(1900);
+
+                }
             }
             else if (message.Content.ToLower().StartsWith("!edittag")) // !EditTag WatcherName NewTagString
             {
