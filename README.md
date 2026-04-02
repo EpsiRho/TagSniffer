@@ -41,5 +41,6 @@ First, you need three things:
 * Run the exe once, it will generate a new config file and close.
 * Open the config file in any text editor and set the bot token and e621 login information saved from earlier.
 * Run the exe again.
-* Once the bot is online, in any channel the bot is in use `!help` to see the list of commands
+* Once the bot is online, in any channel the bot is in use `!help` to see the list of commands.
+* `!AddTag` adds a tag to watch in the channel you're in. It takes a name and then anything after is the list of tags. Example: `!AddTag Zootopia zootopia rating:s`
 
